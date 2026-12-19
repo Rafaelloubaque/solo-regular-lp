@@ -63,7 +63,7 @@ function Index() {
       <ServicesGrid />
       <Differentials />
       <Differential />
-      <CasesGrid homeIntro />
+      <CasesGrid />
       <Testimonials />
       <FaqSection />
       <BlogPreview />

@@ -1,4 +1,4 @@
-import { MessageCircle, MapPin, Phone, Mail, Clock } from "lucide-react";
+import { MessageCircle, MapPin, Phone, Mail, Clock, ArrowDown } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { CONTACT, AREAS } from "@/lib/site-data";
 
@@ -36,17 +36,19 @@ export function ContactCta({
           </p>
 
           <a
-            href={CONTACT.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={serviceFinal ? "#formulario-contato" : CONTACT.whatsappUrl}
+            target={serviceFinal ? undefined : "_blank"}
+            rel={serviceFinal ? undefined : "noopener noreferrer"}
             className="glow-primary mx-auto mt-8 inline-flex items-center justify-center gap-3 rounded-2xl bg-primary px-6 py-4 text-primary-foreground transition-transform hover:scale-[1.02] lg:mx-0"
           >
-            <MessageCircle className="size-6" />
+            {serviceFinal ? <ArrowDown className="size-6" /> : <MessageCircle className="size-6" />}
             <span>
               <span className="block text-xs uppercase tracking-wide opacity-80">
-                WhatsApp direto
+                {serviceFinal ? "Análise gratuita" : "WhatsApp direto"}
               </span>
-              <span className="block text-lg font-semibold">{CONTACT.whatsappDisplay}</span>
+              <span className="block text-lg font-semibold">
+                {serviceFinal ? "Ir para o formulário" : CONTACT.whatsappDisplay}
+              </span>
             </span>
           </a>
 
@@ -93,7 +95,10 @@ export function ContactCta({
           </div>
         </div>
 
-        <div className="rounded-3xl border border-white/10 bg-card p-6 text-card-foreground shadow-2xl sm:p-8">
+        <div
+          id="formulario-contato"
+          className="scroll-mt-28 rounded-3xl border border-white/10 bg-card p-6 text-card-foreground shadow-2xl sm:p-8"
+        >
           <h3 className="font-serif text-xl text-deep">Solicitar Análise Gratuita</h3>
           <p className="mt-1 text-sm text-muted-foreground">
             Preencha os dados abaixo e retornaremos o contato.

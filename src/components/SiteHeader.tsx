@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
-import { Menu, X, MessageCircle } from "lucide-react";
+import { Link, useLocation } from "@tanstack/react-router";
+import { Menu, X, MessageCircle, ArrowDown } from "lucide-react";
 import { Logo } from "./Logo";
 import { Button } from "@/components/ui/button";
 import { CONTACT } from "@/lib/site-data";
@@ -16,6 +16,7 @@ const NAV = [
 ] as const;
 
 export function SiteHeader() {
+  const isServicesPage = useLocation().pathname === "/servicos";
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -62,9 +63,17 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <Button asChild className="hidden sm:inline-flex">
-            <a href={CONTACT.whatsappUrl} target="_blank" rel="noopener noreferrer">
-              <MessageCircle className="size-4" />
-              Falar no WhatsApp
+            <a
+              href={isServicesPage ? "#formulario-contato" : CONTACT.whatsappUrl}
+              target={isServicesPage ? undefined : "_blank"}
+              rel={isServicesPage ? undefined : "noopener noreferrer"}
+            >
+              {isServicesPage ? (
+                <ArrowDown className="size-4" />
+              ) : (
+                <MessageCircle className="size-4" />
+              )}
+              {isServicesPage ? "Solicitar análise" : "Falar no WhatsApp"}
             </a>
           </Button>
           <button
@@ -99,9 +108,18 @@ export function SiteHeader() {
             </Link>
           ))}
           <Button asChild className="mt-2">
-            <a href={CONTACT.whatsappUrl} target="_blank" rel="noopener noreferrer">
-              <MessageCircle className="size-4" />
-              Falar no WhatsApp
+            <a
+              href={isServicesPage ? "#formulario-contato" : CONTACT.whatsappUrl}
+              target={isServicesPage ? undefined : "_blank"}
+              rel={isServicesPage ? undefined : "noopener noreferrer"}
+              onClick={() => setOpen(false)}
+            >
+              {isServicesPage ? (
+                <ArrowDown className="size-4" />
+              ) : (
+                <MessageCircle className="size-4" />
+              )}
+              {isServicesPage ? "Solicitar análise" : "Falar no WhatsApp"}
             </a>
           </Button>
         </nav>

@@ -8,9 +8,19 @@ export function Testimonials() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Depoimentos"
-          title="Quem regularizou com a Solo Regular"
-          description="Histórias de clientes que transformaram documentação travada em patrimônio seguro."
+          title="Histórias que terminaram com a escritura na mão"
         />
+        <div className="mx-auto mt-6 max-w-3xl space-y-5 text-center text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <p>
+            Regularizar um imóvel é, para muitas famílias, a entrega de um sonho: sair da
+            insegurança de morar em um lote sem registro para ter, enfim, o documento que comprova
+            que a casa é sua.
+          </p>
+          <p>
+            Com mais de 15 anos de experiência e mais de 500 imóveis regularizados, a Solo Regular
+            acompanha cada etapa desse caminho — do estudo do loteamento ao registro em cartório.
+          </p>
+        </div>
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {TESTIMONIALS.map((testimonial, i) => (
             <motion.div

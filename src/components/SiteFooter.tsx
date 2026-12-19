@@ -1,9 +1,10 @@
-import { Link } from "@tanstack/react-router";
-import { MapPin, Mail, Phone, Instagram, Facebook, MessageCircle } from "lucide-react";
+import { Link, useLocation } from "@tanstack/react-router";
+import { MapPin, Mail, Phone, Instagram, Facebook, MessageCircle, ArrowDown } from "lucide-react";
 import { Logo } from "./Logo";
 import { CONTACT, AREAS, SERVICES } from "@/lib/site-data";
 
 export function SiteFooter() {
+  const isServicesPage = useLocation().pathname === "/servicos";
   return (
     <footer className="bg-deep text-deep-foreground">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
@@ -67,14 +68,20 @@ export function SiteFooter() {
                 </a>
               </li>
               <li className="flex items-center justify-center gap-2 md:justify-start">
-                <MessageCircle className="size-4 shrink-0" />
+                {isServicesPage ? (
+                  <ArrowDown className="size-4 shrink-0" />
+                ) : (
+                  <MessageCircle className="size-4 shrink-0" />
+                )}
                 <a
-                  href={CONTACT.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={isServicesPage ? "#formulario-contato" : CONTACT.whatsappUrl}
+                  target={isServicesPage ? undefined : "_blank"}
+                  rel={isServicesPage ? undefined : "noopener noreferrer"}
                   className="hover:underline"
                 >
-                  WhatsApp {CONTACT.whatsappDisplay}
+                  {isServicesPage
+                    ? "Solicitar análise gratuita"
+                    : `WhatsApp ${CONTACT.whatsappDisplay}`}
                 </a>
               </li>
             </ul>

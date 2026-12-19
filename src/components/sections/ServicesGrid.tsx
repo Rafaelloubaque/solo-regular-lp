@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { SERVICES, CONTACT } from "@/lib/site-data";
+import { SERVICES } from "@/lib/site-data";
 import { SectionHeading } from "@/components/SectionHeading";
-import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 
 export function ServicesGrid({ detailed = false }: { detailed?: boolean }) {
   return (
@@ -36,12 +36,10 @@ export function ServicesGrid({ detailed = false }: { detailed?: boolean }) {
               </p>
               {detailed && (
                 <a
-                  href={CONTACT.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#formulario-contato"
                   className="relative mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
                 >
-                  <MessageCircle className="size-4" />
+                  <ArrowDown className="size-4" />
                   Solicitar este serviço
                 </a>
               )}
