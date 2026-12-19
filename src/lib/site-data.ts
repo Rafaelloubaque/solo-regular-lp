@@ -44,7 +44,8 @@ export const CONTACT = {
     "https://wa.me/5511947643922?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20uma%20an%C3%A1lise%20do%20meu%20im%C3%B3vel.",
   phone: "+55 11 94764-3922",
   email: "contato@soloregular.com.br",
-  address: "São Roque — SP", // TODO: endereço completo
+  address: "Rua Padre Marçal, 426, Centro — São Roque/SP — CEP 18130-100",
+  hours: "Segunda a sexta-feira, das 8h30 às 18h",
   instagram: "https://www.instagram.com/soloregular/",
   facebook: "https://www.facebook.com/insoloregular/?locale=pt_BR",
   linkedin: "https://www.linkedin.com/in/solo-regular-desenvolvimento-urbano-5483a5420/",

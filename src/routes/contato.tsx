@@ -28,11 +28,11 @@ function ContatoPage() {
     <>
       <PageHero
         eyebrow="Contato"
-        title="Vamos regularizar o seu imóvel?"
-        description="Conte sua situação e nossa equipe indicará o melhor caminho para dar segurança e valor ao seu patrimônio."
+        title="Venha conversar com a gente"
+        description="Solo Regular — Desenvolvimento Urbano"
         breadcrumb={[{ label: "Início", to: "/" }, { label: "Contato" }]}
       />
-      <ContactCta />
+      <ContactCta contactPage />
     </>
   );
 }

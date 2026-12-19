@@ -3,15 +3,36 @@ import { CASES } from "@/lib/site-data";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
-export function CasesGrid() {
+export function CasesGrid({ homeIntro = false }: { homeIntro?: boolean }) {
   return (
     <section className="bg-background py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Casos reais"
-          title="Antes e depois: resultados que viram patrimônio"
-          description="Do problema à solução, conduzimos cada projeto até a segurança jurídica definitiva."
+          title={
+            homeIntro
+              ? "Histórias que terminaram com a escritura na mão"
+              : "Antes e depois: resultados que viram patrimônio"
+          }
+          description={
+            homeIntro
+              ? undefined
+              : "Do problema à solução, conduzimos cada projeto até a segurança jurídica definitiva."
+          }
         />
+        {homeIntro && (
+          <div className="mx-auto mt-6 max-w-3xl space-y-5 text-center text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p>
+              Regularizar um imóvel é, para muitas famílias, a entrega de um sonho: sair da
+              insegurança de morar em um lote sem registro para ter, enfim, o documento que comprova
+              que a casa é sua.
+            </p>
+            <p>
+              Com mais de 15 anos de experiência e mais de 500 imóveis regularizados, a Solo Regular
+              acompanha cada etapa desse caminho — do estudo do loteamento ao registro em cartório.
+            </p>
+          </div>
+        )}
         <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {CASES.map((c, i) => (
             <motion.article
